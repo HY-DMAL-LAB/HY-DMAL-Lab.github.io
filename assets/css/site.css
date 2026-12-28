@@ -563,3 +563,18 @@ input{font-family:inherit}
 .lab-toast span { flex: 1; }
 .lab-toast button { width: 40px; height: 40px; border: 0; background: none; color: inherit; font-size: 22px; line-height: 40px; cursor: pointer; }
 .lab-popup { position: fixed; left: 16px; bottom: 64px; z-index: 112; padding: 14px 16px; border-radius: 4px; background: #fff; color: #212121; font: 400 14px/20px Roboto, Arial, sans-serif; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+
+/* Equal-size picture areas, aligned with the text beside them (RESEARCH, PROJECTS) */
+.lab-row .LS81yb { display: flex; flex-wrap: wrap; align-items: center; }
+.lab-figure, .lab-logo { display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+.lab-figure { aspect-ratio: 3 / 2; padding: 0 8px; }
+.lab-figure .CENy8b { width: 100%; height: 100%; object-fit: contain; }
+.lab-logo { aspect-ratio: 5 / 2; }
+.lab-logo .CENy8b { width: auto; height: auto; max-width: 72%; max-height: 50%; }
+@media only screen and (min-width: 768px) { .lab-row .LS81yb > .JNdkSc:last-child { top: -8px; } .lab-figure .CENy8b { object-position: left center; } }
+
+/* Year headings (PUBLICATIONS) */
+.lab-year { padding-bottom: 0; }
+.lab-year h2 .C9DxTc { font-size: 24pt; }
+.lab-year ~ .lab-year .jXK9ad-SmKAyb { padding-top: 24px; border-top: 1px solid #e0e0e0; }
+@media only screen and (max-width: 767px) { .lab-year h2 .C9DxTc { font-size: 20pt; } }

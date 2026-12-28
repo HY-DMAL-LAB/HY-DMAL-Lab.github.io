@@ -136,9 +136,26 @@
   /* ---------- Image carousels ---------- */
   $$('[data-js="carousel"]').forEach(function (c) {
     var imgs = $$('.nQBJnb', c), caps = $$('.yQHJof', c), dots = $$('.ZbQFKd', c), n = imgs.length, cur = 0, timer;
+    var auto = c.dataset.autostart === 'true' && n > 1, loads = [];
+    // Pictures are fetched only when needed; resolves once picture i can be drawn without a gap
+    function load(i) {
+      return loads[i] || (loads[i] = new Promise(function (done) {
+        var m = /url\(["']?(.*?)["']?\)/.exec(getComputedStyle(imgs[i]).backgroundImage), pic = new Image();
+        if (!m) return done();
+        pic.onerror = done; pic.src = m[1];
+        pic.decode().then(done, done);
+      }));
+    }
+    imgs.forEach(function (e, k) { e.classList.add('lab-slide'); e.classList.toggle('lab-on', k === 0); });
     function show(i) {
       cur = (i + n) % n;
-      imgs.forEach(function (e, k) { e.style.display = k === cur ? '' : 'none'; });
+      var want = cur;
+      load(want).then(function () {
+        if (want !== cur) return;  // moved on while loading
+        imgs[want].style.display = ''; void imgs[want].offsetWidth;
+        imgs.forEach(function (e, k) { e.classList.toggle('lab-on', k === want); });
+        load((want + 1) % n);
+      });
       caps.forEach(function (e, k) { e.style.display = k === cur ? '' : 'none'; });
       var from = cur < 5 ? 0 : Math.max(0, Math.min(5 * Math.floor(cur / 5), n - 5));  // five full-size dots, the rest shrink
       dots.forEach(function (d, k) {
@@ -157,7 +174,11 @@
       if (x0 !== null && Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
       x0 = null;
     });
-    if (c.dataset.autostart === 'true' && n > 1) timer = setInterval(function () { show(cur + 1); }, +c.dataset.transitionspeed || 1800);
+    c.addEventListener('pointerenter', function () { load((cur + 1) % n); });
+    if (auto) {
+      load(1);
+      timer = setInterval(function () { show(cur + 1); }, +c.dataset.transitionspeed || 5000);
+    }
   });
 
   /* ---------- Heading links ---------- */
@@ -202,7 +223,7 @@
       return fetch(pageUrl(p)).then(function (r) { return r.text(); }).then(function (h) {
         var d = new DOMParser().parseFromString(h, 'text/html'), up = d.querySelector('[data-date]');
         var blocks = $$('section h1, section h2, section h3, section p, section small, section .yQHJof', d).map(function (e) { return e.textContent.replace(/\s+/g, ' ').trim(); });
-        return { title: d.title, url: pageUrl(p), date: up ? up.dataset.date : '', blocks: blocks.filter(Boolean) };
+        return { title: p === 'home' ? 'Home' : d.title.split(' | ')[0], url: pageUrl(p), date: up ? up.dataset.date : '', blocks: blocks.filter(Boolean) };
       });
     })).catch(function (e) { index = null; throw e; }));
   }

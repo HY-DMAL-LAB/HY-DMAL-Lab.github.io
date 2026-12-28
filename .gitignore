@@ -1,2 +1,6 @@
 .DS_Store
 .claude/
+# Original pictures dropped in the top folder (resized copies live in assets/img)
+/*.jpg
+/*.jpeg
+/*.png

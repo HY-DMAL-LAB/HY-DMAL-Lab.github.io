@@ -1,0 +1,27 @@
+# Data Mining & Algorithm Laboratory 홈페이지
+
+주소: https://hy-dmal-lab.github.io/ (저장소 이름은 `HY-DMAL-Lab.github.io`)
+
+## 구성
+| 경로 | 내용 |
+|---|---|
+| `index.html` | HOME |
+| `members/` `research/` `projects/` `publications/` `gallery/` `courses/` `opening/` | 각 페이지의 `index.html` |
+| `home/` | 예전 `/home` 주소를 첫 화면으로 연결 |
+| `assets/img/` | 이미지 (`페이지이름-번호`, 여러 페이지에서 쓰면 `common-번호`) |
+| `assets/css/site.css` | 디자인 |
+| `assets/js/site.js` | 메뉴, 슬라이드, 검색 동작 |
+
+## 수정
+1. 해당 페이지의 `index.html`에서 문구를 찾아 고칩니다.
+2. 이미지는 `assets/img/`에 넣고 `../assets/img/파일명`으로 연결합니다 (HOME은 `assets/img/파일명`).
+3. `data-date="YYYY-MM-DD"`와 그 옆의 날짜가 화면에 나오는 "Page updated" 날짜입니다.
+4. 메뉴와 하단 주소는 페이지마다 들어 있으므로 8개 파일을 모두 고쳐야 합니다.
+
+검색은 페이지 내용을 바로 읽으므로 따로 갱신할 필요가 없습니다.
+
+## 미리보기
+```
+python3 -m http.server 8000
+```
+실행 후 http://localhost:8000 을 엽니다. 파일을 더블클릭해서 열면 메뉴와 검색이 동작하지 않습니다.
